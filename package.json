@@ -1,0 +1,27 @@
+{
+  "name": "@blackjackmath/card-counting-simulator",
+  "version": "1.0.0",
+  "description": "High-throughput Hi-Lo card counting simulation engine, True Count conversions, Kelly bet sizing, and Schlesinger SCORE benchmarking",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "card-counting",
+    "hi-lo",
+    "true-count",
+    "kelly-criterion",
+    "schlesinger-score",
+    "advantage-play",
+    "blackjack"
+  ],
+  "author": "BlackjackMath Research Group <contact@blackjackmath.org>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blackjackmath-research/card-counting-simulator.git"
+  }
+}
