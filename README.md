@@ -22,7 +22,7 @@ High-throughput Hi-Lo card counting simulation engine, dynamic shoe depletion tr
 ## 🚀 Installation & Usage
 
 ```bash
-npm install @blackjackmath/card-counting-simulator
+npm install github:blackjackmath-research/card-counting-simulator
 ```
 
 ```typescript

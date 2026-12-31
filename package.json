@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "description": "High-throughput Hi-Lo card counting simulation engine, True Count conversions, Kelly bet sizing, and Schlesinger SCORE benchmarking",
   "main": "dist/index.js",
-  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "type": "module",
+  "files": [
+    "dist"
+  ],
   "scripts": {
+    "build": "tsc src/index.ts --rootDir src --outDir dist --declaration --target es2022 --module nodenext",
+    "prepare": "npm run build",
     "test": "node test/test.js"
   },
   "keywords": [
@@ -23,5 +27,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/blackjackmath-research/card-counting-simulator.git"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
   }
 }
