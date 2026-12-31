@@ -83,15 +83,16 @@ export function calculateSchlesingerScore(
   hourlyEarningsDollars: number = 0,
   hourlyStdDevDollars: number = 0
 ): number {
-  if (hourlyEarningsDollars > 0 && hourlyStdDevDollars > 0) {
-    // Exact SCORE = (WinRate / SD)^2 * 1000
-    const ratio = hourlyEarningsDollars / hourlyStdDevDollars;
-    return parseFloat((ratio * ratio * 1000).toFixed(2));
+  // SCORE = 1,000,000 * edge^2 / variance, per round; zero without a positive edge
+  if (hourlyStdDevDollars > 0) {
+    // Whole game at 100 rounds per hour: 1,000,000 * (W / 100)^2 / (SD^2 / 100)
+    const ratio = Math.max(0, hourlyEarningsDollars) / hourlyStdDevDollars;
+    return parseFloat((ratio * ratio * 10000).toFixed(2));
   }
 
-  // Empirical estimate benchmark relative to True Count
-  if (trueCount < 1) return 0.0;
-  return parseFloat(Math.min(120, 20 + (trueCount - 1) * 15.5).toFixed(1));
+  // Single count: as if every round were dealt at this True Count
+  const edgeFraction = Math.max(0, calculatePlayerAdvantage(trueCount)) / 100;
+  return parseFloat(((1000000 * edgeFraction ** 2) / BASE_ROUND_VARIANCE).toFixed(1));
 }
 
 export function createDeck(): Rank[] {

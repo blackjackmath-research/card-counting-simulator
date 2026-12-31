@@ -15,7 +15,7 @@ High-throughput Hi-Lo card counting simulation engine, dynamic shoe depletion tr
 - **Linear Advantage Drift**: Thorp-Griffin formulation: $\Delta \mu \approx +0.50\% \cdot \text{TC}$ against standard shoe baselines.
 - **Proportional Kelly Sizing**: Full-Kelly, Half-Kelly (optimal risk-adjusted growth), and Quarter-Kelly bet ramps.
 - **Two-Hand Spread Sizing**: Covariance optimization ($r \approx 0.50$) allocating $75\%$ of target bet on 2 adjacent betting spots.
-- **Schlesinger SCORE Index**: Quantifies system efficacy ($\text{SCORE} = (\text{WinRate} / \text{SD})^2 \times 1000$).
+- **Schlesinger SCORE Index**: $\text{SCORE} = 1{,}000{,}000 \cdot \mu^2 / \sigma^2$, where $\mu$ is the edge per round as a fraction of the bet and $\sigma^2$ is the variance per round (zero when $\mu \le 0$). `calculateSchlesingerScore(tc)` rates one true count, as if every round were dealt at it, not the whole game: a six-deck shoe with a 1-to-12 spread and 75% dealt scores about 10 to 12 without index plays.
 
 ---
 
@@ -52,9 +52,10 @@ const sizing = calculateKellyBetSize(bankroll, edge, minBet);
 console.log(`Recommended Half-Kelly Bet: $${sizing.halfKellyBet} (${sizing.unitsHalfKelly} units)`);
 console.log(`Two-Hand Spread: 2 x $${sizing.twoHandsBet}`);
 
-// 4. Schlesinger SCORE Benchmark
+// 4. Schlesinger SCORE at this True Count
 const score = calculateSchlesingerScore(tc);
-console.log(`SCORE Index: ${score}`);
+console.log(`SCORE at TC +${tc}: ${score}`);
+// Output: SCORE at TC +4: 170.5
 ```
 
 ---

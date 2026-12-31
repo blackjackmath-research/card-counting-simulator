@@ -37,8 +37,11 @@ assert.strictEqual(kelly.halfKellyBet > 15, true, 'Positive edge must elevate Ha
 assert.strictEqual(kelly.quarterKellyBet <= kelly.halfKellyBet, true);
 
 // Test 5: SCORE Benchmarking
-const score = calculateSchlesingerScore(3.0);
-assert.strictEqual(score > 30, true, 'TC +3 must yield a robust positive SCORE metric');
+assert.strictEqual(calculateSchlesingerScore(3.0), 75.8, 'TC +3: 1,000,000 * 0.01^2 / 1.32');
+assert.strictEqual(calculateSchlesingerScore(1.0), 0, 'No edge must yield zero SCORE');
+// Simulated 6-deck S17 DAS game, 75% dealt, 1-12 spread: +1.232 units per 100 rounds, variance 14.43 per round
+assert.strictEqual(calculateSchlesingerScore(0, 1.232, Math.sqrt(14.43 * 100)), 10.52);
+assert.strictEqual(calculateSchlesingerScore(4.0, -5, 100), 0, 'A losing game must yield zero SCORE');
 
 // Test 6: Shoe Creation
 const shoe = createShoe(6);
